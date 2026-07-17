@@ -1,0 +1,36 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# RAG Agent — Requirements
+# Install: pip install -r requirements.txt
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ── Core (always required) ────────────────────────────────────────────────────
+pydantic>=2.0.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# ── Vector Database ───────────────────────────────────────────────────────────
+chromadb>=0.5.0              # Default local vector store
+
+# ── Default Embedding (local, no API key needed) ──────────────────────────────
+sentence-transformers>=2.7.0 # Local embedder + cross-encoder reranker
+
+# ── Document Loaders ─────────────────────────────────────────────────────────
+pypdf>=4.0.0                 # PDF loading
+python-docx>=1.1.0           # DOCX loading
+pandas>=2.0.0                # CSV loading
+
+# ── Optional Chunking ─────────────────────────────────────────────────────────
+tiktoken>=0.7.0              # Token-based chunking (cl100k_base encoding)
+nltk>=3.8.0                  # Sentence-based chunking
+
+# ── Optional: Gemini LLM & Embeddings ────────────────────────────────────────
+# google-generativeai>=0.7.0
+
+# ── Optional: OpenAI LLM & Embeddings ────────────────────────────────────────
+# openai>=1.0.0
+
+# ── Optional: FAISS vector store ─────────────────────────────────────────────
+# faiss-cpu>=1.8.0
+
+# ── Optional: numpy (required by FAISS store) ────────────────────────────────
+# numpy>=1.26.0

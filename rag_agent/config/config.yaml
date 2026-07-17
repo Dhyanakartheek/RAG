@@ -1,0 +1,58 @@
+# RAG Agent — Default Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# This file controls all structural/behavioural settings.
+# NEVER put API keys here. Use environment variables (see .env.example).
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Agent feature flags ──────────────────────────────────────────────────────
+agent:
+  use_reranker: false          # Enable reranker module (requires reranker config)
+  use_memory: false            # Enable conversation memory (multi-turn)
+  use_metadata: true           # Attach rich metadata to every chunk
+  verbose: true                # Print pipeline steps to console
+  logging_level: INFO          # DEBUG | INFO | WARNING | ERROR
+
+# ── Chunking ──────────────────────────────────────────────────────────────────
+chunking:
+  strategy: recursive          # character | token | sentence | paragraph | recursive | semantic
+  chunk_size: 512              # Target chunk size (chars for most strategies, tokens for token strategy)
+  chunk_overlap: 50            # Overlap between consecutive chunks
+
+# ── Embeddings ───────────────────────────────────────────────────────────────
+embedding:
+  provider: local              # local | gemini | openai | azure
+  model_name: all-MiniLM-L6-v2 # Ignored for non-local unless you want to override
+  batch_size: 32               # Texts per embedding API call
+
+# ── Vector Database ───────────────────────────────────────────────────────────
+vector_db:
+  backend: chroma              # chroma | faiss
+  persist_directory: ./vector_store
+  collection_name: rag_knowledge_base
+
+# ── Retriever ─────────────────────────────────────────────────────────────────
+retriever:
+  top_k: 5                     # Chunks retrieved before optional reranking
+  similarity_method: cosine    # cosine | dot | euclidean
+
+# ── Reranker (only used when agent.use_reranker: true) ───────────────────────
+reranker:
+  provider: local              # local | cohere
+  model_name: cross-encoder/ms-marco-MiniLM-L-6-v2
+  top_n: 3                     # Chunks kept after reranking
+
+# ── LLM ───────────────────────────────────────────────────────────────────────
+llm:
+  provider: gemini             # gemini | openai | azure | local
+  model_name: gemini-1.5-flash
+  temperature: 0.2
+  top_p: 0.95
+  top_k: 40
+  max_tokens: 2048
+  # For local LLM (Ollama):
+  base_url: http://localhost:11434
+
+# ── Memory (only used when agent.use_memory: true) ────────────────────────────
+memory:
+  type: conversation           # conversation | summary
+  max_history: 10              # Max turns retained in conversation memory
